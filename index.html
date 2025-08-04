@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>hiroto abumi Portfolio</title>
+  <link rel="stylesheet" href="./src/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header__logo-nav">
+      <div class="logo">
+        <!-- 仮ロゴ -->
+        <a href="#home" class="logo__text" id="logo-link">
+          hiroto abumi<br>
+          Portfolio
+        </a>
+      </div>
+      <nav class="nav">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#works">Works</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+  </header>
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero__image">
+        <img src="トップ画面用.png" alt="トップ画面用画像" />
+      </div>
+    </section>
+    <section class="section" id="about" style="display:none;">
+      <h1 class="about-title">About</h1>
+      <div class="about-history">
+        <p>神奈川県にてWEBエンジニアとして従事しております。</p>
+        <p><b>2019</b>年よりIT業界へ入社。インフラエンジニアとして従事する</p>
+        <p><b>2024</b>年からWEBエンジニアへ転向。</p>
+        <p><b>2025</b>年よりスキルアップや実績獲得を目的としフロントエンドの案件に従事する(現在は副業)</p>
+      </div>
+      <div class="about-profile">
+        <div class="about-profile__img">
+          <img src="https://placehold.jp/180x180.png" alt="プロフィール写真" />
+        </div>
+        <div class="about-profile__info">
+          <table>
+            <tr><td>名称：</td><td>鐙 啓人　abumi hiroto</td></tr>
+            <tr><td>所在地：</td><td>神奈川県</td></tr>
+            <tr><td>お問い合わせ：</td><td>ppo048970@gmail.com</td></tr>
+            <tr><td>事業内容：</td><td>Web制作におけるデザイン、HTML・CSSコーディング、WEBアプリの開発等</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="works" style="display:none;">
+      <h2>Works</h2>
+      <p>ここに制作実績が入ります（仮）</p>
+    </section>
+    <section class="section" id="blog" style="display:none;">
+      <h2>Blog</h2>
+      <p>ここにブログ記事一覧が入ります（仮）</p>
+    </section>
+    <section class="section" id="contact" style="display:none;">
+      <h2>Contact</h2>
+      <div class="contact-form-container">
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">お名前</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">メールアドレス</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="message">お問い合わせ内容</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">送信</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script>
+    // ナビクリックで該当セクションのみ表示
+    function showSectionById(target) {
+      document.querySelectorAll('.section').forEach(sec => {
+        sec.style.display = (sec.id === target) ? '' : 'none';
+      });
+    }
+    document.querySelectorAll('.nav a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = this.getAttribute('href').replace('#', '');
+        showSectionById(target);
+      });
+    });
+    // ロゴクリックでトップページ（home）表示
+    document.getElementById('logo-link').addEventListener('click', function(e) {
+      e.preventDefault();
+      showSectionById('home');
+    });
+    // 初期表示はhomeのみ表示
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.section').forEach(sec => {
+        sec.style.display = (sec.id === 'home') ? '' : 'none';
+      });
+    });
+
+    // EmailJS初期化
+    (function() {
+      emailjs.init("YOUR_PUBLIC_KEY"); // EmailJSのパブリックキーを設定
+    })();
+
+    // お問い合わせフォームの送信処理
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(this);
+      const name = formData.get('name');
+      const email = formData.get('email');
+      const message = formData.get('message');
+      
+      // 送信ボタンを無効化
+      const submitBtn = this.querySelector('.submit-btn');
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = '送信中...';
+      submitBtn.disabled = true;
+      
+      // EmailJSでメール送信
+      const templateParams = {
+        to_email: 'ppo048970@gmail.com',
+        from_name: name,
+        from_email: email,
+        message: message
+      };
+      
+      emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+        .then(function(response) {
+          console.log('メール送信成功:', response);
+          alert('お問い合わせありがとうございます。\n内容を確認次第、ご連絡いたします。');
+          document.getElementById('contactForm').reset();
+        }, function(error) {
+          console.log('メール送信エラー:', error);
+          alert('申し訳ございません。送信に失敗しました。\nしばらく時間をおいて再度お試しください。');
+        })
+        .finally(function() {
+          // 送信ボタンを元に戻す
+          submitBtn.textContent = originalText;
+          submitBtn.disabled = false;
+        });
+    });
+  </script>
+</body>
+</html>
